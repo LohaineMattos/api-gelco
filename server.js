@@ -12,7 +12,7 @@ app.use(express.json());
 app.use('/docs', express.static(path.join(__dirname, 'docs')));
 
 // usa as rotas
-app.use('/api', router);
+app.use('/', router);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));
