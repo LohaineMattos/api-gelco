@@ -1,9 +1,7 @@
-// src/controllers/login.js
 const { PrismaClient } = require('@prisma/client');
-const bcrypt = require('bcrypt');
-const jwt = require('jsonwebtoken');
-
 const prisma = new PrismaClient();
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 
 const login = async (req, res) => {
   // recebe email e senha do body

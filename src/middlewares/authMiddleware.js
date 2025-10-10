@@ -11,22 +11,11 @@ const authMiddleware = async (req, res, next) => {
     });
   }
 
-  const token = authHeader.split(' ')[1];
+  const token = req.headers.authorization?.split(" ")[1];
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    // 🔹 Aqui validamos pelo usuário, não pelo lote
-    const usuario = await prisma.usuario.findUnique({
-      where: { id: decoded.userId },
-      select: { id: true, nome: true, email: true }
-    });
-
-    if (!usuario) {
-      return res.status(401).json({ error: 'Usuário não encontrado' });
-    }
-
-    req.usuario = usuario; // passa info do usuário para a rota
+    req.headers['user'] = decoded;
     next();
   } catch (error) {
     if (error.name === 'TokenExpiredError') {

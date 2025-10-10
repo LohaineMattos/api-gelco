@@ -8,32 +8,33 @@ const authMiddleware = require('./middlewares/authMiddleware');
 const router = express.Router();
 
 // Rota de teste
-router.get('/teste', (req, res) => {
+router.get('/', (req, res) => {
   res.json({ message: 'API funcionando!' });
 });
 
-// Rota de login
+// Rota de login (protegidas)
 router.post('/login', login);
+router.get('/login', authMiddleware, usuarioController.read);
 
-// Rotas de Unitario (protegidas)
-router.post('/unitario', unitarioController.create);
-router.get('/unitario', authMiddleware, unitarioController.read);
-router.get('/unitario/:id', unitarioController.readOne);
-router.put('/unitario/:id', unitarioController.update);
-router.delete('/unitario/:id', unitarioController.remove);
-
-// Rotas de Lote (protegidas)
-router.post('/lotes', loteController.create);
-router.get('/lotes', authMiddleware, loteController.read);
-router.get('/lotes/:id', loteController.readOne);
-router.put('/lotes/:id', loteController.update);
-router.delete('/lotes/:id', loteController.remove);
-
-// Rotas de Usuario (protegidas)
+// Rotas de Usuario (não protegidas)
 router.post('/usuario', usuarioController.create);
-router.get('/usuario', authMiddleware, usuarioController.read);
+router.get('/usuario', usuarioController.read);
 router.get('/usuario/:id', usuarioController.readOne);
 router.put('/usuario/:id', usuarioController.update);
 router.delete('/usuario/:id', usuarioController.remove);
+
+// Rotas de Unitario (não protegidas)
+router.post('/unitarios', unitarioController.create);
+router.get('/unitarios', unitarioController.read);
+router.get('/unitarios/:id', unitarioController.readOne);
+router.put('/unitarios/:id', unitarioController.update);
+router.delete('/unitarios/:id', unitarioController.remove);
+
+// Rotas de Lote (não protegidas)
+router.post('/lotes', loteController.create);
+router.get('/lotes', loteController.read);
+router.get('/lotes/:id', loteController.readOne);
+router.put('/lotes/:id', loteController.update);
+router.delete('/lotes/:id', loteController.remove);
 
 module.exports = router;
